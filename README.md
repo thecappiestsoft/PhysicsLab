@@ -1,5 +1,7 @@
 # PhysicsLab
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [PhysicsLab na CappySoft.pl](https://cappysoft.pl/2026/11/16/physicslab/)
+
 Interaktywne laboratorium fizyki dla szkoły podstawowej i ponadpodstawowej: 36 symulacji w 9 działach (mechanika, dynamika, energia, drgania i fale, elektryczność, magnetyzm, optyka, termodynamika, fizyka atomowa). Aplikacja ma wykresy, tabelę pomiarów z eksportem CSV, zadania z informacją zwrotną, interfejs PL/EN oraz motyw jasny i ciemny.
 
 Czysty HTML, CSS i JavaScript — bez frameworków, bez kompilacji, bez zależności w przeglądarce.
