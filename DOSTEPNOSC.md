@@ -17,17 +17,14 @@ Błędy WCAG w axe przed i po poprawkach: 596 → 0. Liczone łącznie na 152 ek
 - [x] Wskaźnik z klawiatury: na obszarze rysowania Enter go włącza, strzałki prowadzą, spacja przytrzymuje, więc da się rysować i przeciągać bez myszy (2.1.1, 2.5.7). Sprawdzone w 5 z 6 symulacji z przeciąganiem
 - [x] Przyciski wyglądu i logo mają nazwy, a wybrane przyciski stan
 - [x] Menu i tabele mieszczą się na wąskim telefonie
+- [x] Klawiatura na dalszych ekranach: skrypt przeszedł klawiszem Tab wszystkie 36 symulacji. Nigdzie się nie zaciął, a każdy element ma nazwę (2.1.1, 2.1.2, 4.1.2)
+- [x] „Wykres słowami” pod wykresem: najmniejsza i największa wartość oraz tabela do 12 punktów na serię (1.1.1). Sprawdzone we wszystkich 36 symulacjach
+- [x] Wskaźnik z klawiatury czyta aktualne odczyty. Indukcja też działa: najpierw wybierz ruch ręczny
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Okna i komunikaty: test klawiatury ich nie objął.
-- [ ] Klawiatura na dalszych ekranach: skrypt sprawdził tylko ekran startowy.
-
-## Znane ograniczenia
-
-- Wykres ma obok tabelę pomiarów, ale sam nie jest opisany punkt po punkcie.
-- W symulacji indukcji przeciągania z klawiatury nie udało się potwierdzić testem.
+- [ ] Okna: na sprawdzonych ekranach skrypt żadnego nie otworzył, więc zamykania klawiszem Esc nie potwierdził.
 
 ## Zgłaszanie problemów
 

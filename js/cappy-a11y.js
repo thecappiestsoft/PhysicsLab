@@ -750,7 +750,24 @@ const klikalne = (q, f, stan) => {
   );
 };
 
-wskaznik('#stage');
+wskaznik('#stage', {
+  gdzie: () => {
+    const r = document.getElementById('reads');
+    return r
+      ? [...r.querySelectorAll('.rd')]
+          .map(
+            x =>
+              x.querySelector('.k').textContent +
+              ': ' +
+              x
+                .querySelector('.v')
+                .innerHTML.replace(/<[^>]*>/g, ' ')
+                .trim()
+          )
+          .join('; ')
+      : '';
+  },
+});
 /* opis rysunku: co to za doświadczenie i aktualne odczyty; przyciski z ikoną mają nazwy */
 (() => {
   const L = (pl, en) => (document.documentElement.lang === 'en' ? en : pl);
@@ -776,5 +793,132 @@ wskaznik('#stage');
   new MutationObserver(l => {
     if (l.some(m => m.target.id === 'app')) setTimeout(f, 80);
   }).observe(document.body, { childList: true, subtree: true });
+  f();
+})();
+/* wykres słowami (1.1.1): podsumowanie każdej serii i tabela z najwyżej 12 punktami */
+(() => {
+  const L = (pl, en) => (document.documentElement.lang === 'en' ? en : pl),
+    F = v => {
+      const a = Math.abs(v);
+      return fmt(v, a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3);
+    },
+    h = (t, x, ...c) => {
+      const e = document.createElement(t);
+      Object.assign(e, x);
+      e.append(...c);
+      return e;
+    };
+  const nazwa = (s, sp) => (s.n ? tr(s.n) : (sp.yl || '').replace(/\s*\[.*/, '')) || L('wartość', 'value');
+  const pisz = (w, sp) => {
+    const out = [],
+      ser = sp
+        ? sp.ser
+            .map(s => ({ s, p: s.pts.filter(q => isFinite(q[0]) && isFinite(q[1])) }))
+            .filter(q => q.p.length)
+        : [];
+    if (!ser.length)
+      out.push(
+        h('p', {
+          textContent: L(
+            'Wykres jest jeszcze pusty. Uruchom symulację albo zapisz pomiar.',
+            'The chart is still empty. Run the simulation or record a measurement.'
+          ),
+        })
+      );
+    for (const { s, p } of ser) {
+      const y = p.map(q => q[1]),
+        a = Math.min(...y),
+        b = Math.max(...y),
+        ia = p[y.indexOf(a)],
+        ib = p[y.indexOf(b)],
+        z = p[p.length - 1],
+        n = nazwa(s, sp),
+        x = sp.xl || 'x',
+        u = sp.yl || 'y',
+        st = b - a < 1e-9 + Math.abs(b) * 0.005;
+      out.push(
+        h(
+          'p',
+          {},
+          h('b', { textContent: n + '. ' }),
+          st
+            ? L(`Stała wartość ${F(b)} (${u}).`, `Constant value ${F(b)} (${u}).`)
+            : L(
+                `Od ${F(p[0][1])} do ${F(z[1])}. Najmniej ${F(a)} przy ${x} = ${F(ia[0])}, najwięcej ${F(b)} przy ${x} = ${F(ib[0])}.`,
+                `From ${F(p[0][1])} to ${F(z[1])}. Lowest ${F(a)} at ${x} = ${F(ia[0])}, highest ${F(b)} at ${x} = ${F(ib[0])}.`
+              )
+        )
+      );
+      const k = Math.min(12, p.length),
+        w12 = Array.from({ length: k }, (_, i) => p[k < 2 ? 0 : Math.round((i * (p.length - 1)) / (k - 1))]);
+      out.push(
+        h(
+          'div',
+          { className: 'tw' },
+          h(
+            'table',
+            {},
+            h('caption', { textContent: n }),
+            h(
+              'thead',
+              {},
+              h(
+                'tr',
+                {},
+                h('th', { scope: 'col', textContent: x }),
+                h('th', { scope: 'col', textContent: u })
+              )
+            ),
+            h(
+              'tbody',
+              {},
+              ...w12.map(q =>
+                h('tr', {}, h('td', { textContent: F(q[0]) }), h('td', { textContent: F(q[1]) }))
+              )
+            )
+          )
+        )
+      );
+    }
+    w.replaceChildren(...out);
+  };
+  const f = () => {
+    const c = document.getElementById('chart');
+    if (!c) return;
+    let d = document.querySelector('.a11y-wykres');
+    const t = L('Wykres słowami', 'Chart in words');
+    if (!d) {
+      d = h('details', { className: 'a11y-wykres' }, h('summary'), h('div'));
+      c.after(d);
+      d.addEventListener('toggle', () => {
+        d._k = '';
+        f();
+      });
+    }
+    const su = d.firstChild;
+    if (su.textContent !== t) su.textContent = t;
+    const sp = chartSpec(),
+      n =
+        L('Wykres', 'Chart') +
+        (sp ? ` ${sp.yl || ''} / ${sp.xl || ''}` : '') +
+        '. ' +
+        L('Dane są niżej, w części „Wykres słowami”.', 'The data is below, under “Chart in words”.');
+    if (c.getAttribute('aria-label') !== n) {
+      c.setAttribute('role', 'img');
+      c.setAttribute('aria-label', n);
+    }
+    if (d.open) {
+      const k = JSON.stringify([
+        document.documentElement.lang,
+        sp && sp.ser.map(s => [s.pts.length, s.pts[s.pts.length - 1]]),
+        sp && sp.yl,
+      ]);
+      if (k !== d._k) {
+        d._k = k;
+        pisz(d.lastChild, sp);
+      }
+    }
+  };
+  setInterval(f, 1000);
   f();
 })();
