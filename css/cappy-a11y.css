@@ -115,3 +115,24 @@ th {
 .a11y-wsk[hidden] {
   display: none;
 }
+.a11y-wykres {
+  padding: 6px 14px 12px;
+}
+.a11y-wykres summary {
+  cursor: pointer;
+  min-height: 24px;
+}
+.a11y-wykres p {
+  margin: 8px 0;
+}
+.a11y-wykres caption {
+  text-align: left;
+  font-weight: 650;
+  padding: 4px 0;
+}
+.a11y-wykres th,
+.a11y-wykres td {
+  text-align: left;
+  padding: 2px 14px 2px 0;
+  font-variant-numeric: tabular-nums;
+}
