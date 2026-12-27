@@ -164,3 +164,7 @@ Umowne kolory w scenach: `c3` (zielony) — prędkość, `c4` (czerwony) — prz
 | Fizyka atomowa | `atom` budowa atomu · `decay` rozpad · `shield` osłony · `photo` fotoefekt · `spectra` widma |
 
 Specjalne widoki: `#home` (strona główna), `#lab` (Moje laboratorium).
+
+## Dostępność
+
+Stan dostępności (WCAG 2.2 AA) opisuje [DOSTEPNOSC.md](DOSTEPNOSC.md).
