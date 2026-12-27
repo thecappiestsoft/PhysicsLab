@@ -18,7 +18,7 @@ export function scriptList() {
 }
 
 export function loadApp() {
-  const files = scriptList().filter(f => !f.endsWith('core/app.js'));
+  const files = scriptList().filter(f => !f.endsWith('core/app.js') && !f.endsWith('cappy-a11y.js'));
   const el = () => ({
     style: {},
     classList: { toggle() {}, add() {}, remove() {} },
