@@ -165,6 +165,12 @@ Umowne kolory w scenach: `c3` (zielony) — prędkość, `c4` (czerwony) — prz
 
 Specjalne widoki: `#home` (strona główna), `#lab` (Moje laboratorium).
 
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/PhysicsLab/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
+
 ## Dostępność
 
 Stan dostępności (WCAG 2.2 AA) opisuje [DOSTEPNOSC.md](DOSTEPNOSC.md).
