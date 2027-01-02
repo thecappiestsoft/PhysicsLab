@@ -4,6 +4,7 @@
 'use strict';
 
 const app = document.getElementById('app');
+const TYTUL = document.title;
 function nav(active) {
   document.getElementById('nav').innerHTML =
     `<a data-go="home" role="link" tabindex="0" class="${active === 'home' ? 'on' : ''}">${t('sections')}</a><a data-go="lab" role="link" tabindex="0" class="${active === 'lab' ? 'on' : ''}">${t('lab')}</a>`;
@@ -70,7 +71,7 @@ function secIcon(sc, size) {
 let heroRaf = 0;
 function viewHome() {
   nav('home');
-  document.title = 'PhysicsLab';
+  document.title = document.documentElement.lang === 'en' ? 'PhysicsLab' : TYTUL;
   app.innerHTML = `<section class="hero"><div><h1>PhysicsLab<br><span>${t('heroT')}</span></h1><p>${t('heroP')}</p>
  <div class="steps">${t('rule')
    .map((s, i) => `<div class="st"><b>${i + 1}</b>${s}</div>`)
